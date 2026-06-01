@@ -1,0 +1,12 @@
+
+<div class="note-list-container">
+  <div class="note-item" *ngFor="let note of notes$ | async" (click)="selectNote(note)" [class.active]="note.id === selectedNoteId">
+    <h3>{{ note.title || 'Untitled Note' }}</h3>
+    <p>{{ note.content | slice:0:100 }}</p>
+    <small>{{ note.lastModifiedDate | date:'mediumDate' }}</small>
+  </div>
+  <div *ngIf="!(notes$ | async)?.length" class="empty-state">
+    <i class="fa-regular fa-file-lines"></i>
+    <p>No notes in this folder.</p>
+  </div>
+</div>
