@@ -1,0 +1,17 @@
+
+<div class="note-list-container">
+  <div *ngIf="notes.length === 0" class="empty-state">
+    <p>No notes in this folder.</p>
+    <span>Create a new note to get started.</span>
+  </div>
+
+  <ul class="note-list" *ngIf="notes.length > 0">
+    <li *ngFor="let note of notes" 
+        (click)="selectNote(note.id)" 
+        [class.active]="selectedNoteId === note.id">
+      <h3 class="note-title">{{ note.title || 'Untitled Note' }}</h3>
+      <p class="note-snippet">{{ getSnippet(note.content) }}</p>
+      <span class="note-date">{{ note.updatedAt | date: 'mediumDate' }}</span>
+    </li>
+  </ul>
+</div>

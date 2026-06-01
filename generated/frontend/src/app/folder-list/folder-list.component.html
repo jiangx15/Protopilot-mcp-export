@@ -1,0 +1,38 @@
+
+<nav class="folder-nav">
+  <div class="all-notes-item" (click)="selectAllNotes()" [class.active]="selectedFolderId === null">
+    <i class="fa-solid fa-inbox icon"></i>
+    <span>All Notes</span>
+  </div>
+
+  <h3 class="folders-title">Folders</h3>
+  <ul class="folder-list">
+    <li *ngFor="let folder of folders"
+        (click)="selectFolder(folder.id)"
+        [class.active]="selectedFolderId === folder.id && editingFolderId !== folder.id">
+      <div class="folder-item-content">
+        <i class="fa-regular fa-folder icon"></i>
+        <ng-container *ngIf="editingFolderId !== folder.id; else editMode">
+          <span class="folder-name">{{ folder.name }}</span>
+        </ng-container>
+        <ng-template #editMode>
+          <input #editInput type="text" [(ngModel)]="editedFolderName" class="edit-folder-input" (click)="$event.stopPropagation()" (keydown.enter)="saveEdit($event)" (keydown.escape)="cancelEdit($event)" (blur)="cancelEdit()">
+        </ng-template>
+      </div>
+
+      <div class="folder-actions" *ngIf="editingFolderId !== folder.id">
+        <button class="icon-btn edit-btn" (click)="startEditing(folder, $event)" title="Rename folder">
+          <i class="fa-solid fa-pencil"></i>
+        </button>
+        <button class="icon-btn delete-btn" (click)="confirmDelete(folder.id, folder.name, $event)" title="Delete folder">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+      </div>
+    </li>
+  </ul>
+
+  <button class="new-folder-btn" (click)="promptNewFolder()">
+    <i class="fa-solid fa-plus"></i>
+    <span>New Folder</span>
+  </button>
+</nav>
