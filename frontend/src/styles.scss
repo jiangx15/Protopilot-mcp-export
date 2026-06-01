@@ -1,0 +1,98 @@
+
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --font-family-sans: "Source Sans 3", sans-serif;
+  
+  --color-bg-dark: #1a1a1a;
+  --color-bg-med: #2a2a2a;
+  --color-bg-light: #3a3a3a;
+  --color-bg-editor: #fff;
+
+  --color-text-light: #f0f0f0;
+  --color-text-med: #c0c0c0;
+  --color-text-dark: #333;
+  --color-text-editor: #1a1a1a;
+
+  --color-primary: #4e8cff;
+  --color-primary-dark: #3a75e8;
+  --color-danger: #ff4e4e;
+  --color-border: #444;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --border-radius: 6px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: var(--font-family-sans);
+  cursor: pointer;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: 1rem;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--color-text-med);
+  padding: var(--spacing-xs);
+  font-size: 1.1rem;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-button:hover {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+}
+
+input, textarea {
+  font-family: var(--font-family-sans);
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  background-color: #f9f9f9;
+  color: var(--color-text-dark);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(78, 140, 255, 0.2);
+}

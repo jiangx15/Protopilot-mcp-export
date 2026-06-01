@@ -1,0 +1,17 @@
+
+<div class="editor-container" *ngIf="selectedNote; else emptyState">
+  <header>
+    <input type="text" class="title-input" placeholder="Note Title" [(ngModel)]="currentTitle" (ngModelChange)="onContentChange()" />
+    <button class="icon-button" (click)="deleteNote()" title="Delete Note">
+      <i class="fa-regular fa-trash-can"></i>
+    </button>
+  </header>
+  <textarea class="content-editor" placeholder="Start writing..." [(ngModel)]="currentContent" (ngModelChange)="onContentChange()"></textarea>
+</div>
+
+<ng-template #emptyState>
+  <div class="empty-editor-state">
+    <i class="fa-solid fa-pen-nib"></i>
+    <p>Select a note to edit, or create a new one.</p>
+  </div>
+</ng-template>
