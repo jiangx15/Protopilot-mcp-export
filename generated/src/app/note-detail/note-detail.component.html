@@ -1,0 +1,51 @@
+
+<div *ngIf="note; else emptyView" class="note-editor-container">
+  <header class="note-editor-header">
+    <input 
+      #titleInput 
+      type="text" 
+      class="title-input" 
+      placeholder="Untitled Note" 
+      [ngModel]="localTitle" 
+      (ngModelChange)="onTitleInput($event)">
+    <button class="btn-text delete-button" (click)="confirmDelete()" title="Delete Note">
+      Delete
+    </button>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn-text" (click)="execCommand('bold')" title="Bold">B</button>
+    <button class="btn-text" (click)="execCommand('italic')" title="Italic">I</button>
+    <button class="btn-text" (click)="execCommand('underline')" title="Underline">U</button>
+    <div class="divider"></div>
+    <button class="btn-text" (click)="execCommand('insertUnorderedList')" title="Bullet List">List</button>
+    <button class="btn-text" (click)="execCommand('insertOrderedList')" title="Numbered List">Num</button>
+    <div class="divider"></div>
+    <button class="btn-text" (click)="execCommand('formatBlock', '<h1>')" title="Heading 1">H1</button>
+    <button class="btn-text" (click)="execCommand('formatBlock', '<h2>')" title="Heading 2">H2</button>
+    <button class="btn-text" (click)="execCommand('formatBlock', '<p>')" title="Paragraph">P</button>
+  </div>
+
+  <div 
+    #contentEditor 
+    class="content-editor" 
+    contenteditable="true" 
+    (input)="onContentInput($event)"></div>
+
+  <footer class="note-editor-footer">
+    <div class="saving-status">
+      <ng-container [ngSwitch]="savingState">
+        <span *ngSwitchCase="'saving'" class="saving">Saving...</span>
+        <span *ngSwitchCase="'saved'" class="saved">Saved</span>
+      </ng-container>
+    </div>
+    <span>Last updated: {{ note.updatedAt | date:'short' }}</span>
+  </footer>
+</div>
+
+<ng-template #emptyView>
+  <div class="empty-view-container">
+    <p>Select a note to view or edit</p>
+    <span>Or, create a new note in a folder.</span>
+  </div>
+</ng-template>
