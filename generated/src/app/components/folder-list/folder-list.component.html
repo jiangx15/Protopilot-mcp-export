@@ -1,0 +1,29 @@
+
+<div class="folder-list-container">
+  <header>
+    <h2>Notebook</h2>
+    <button class="new-note-btn" (click)="onAddNoteClick()">
+      <i class="fa-solid fa-plus"></i> New Note
+    </button>
+  </header>
+
+  <div class="folders">
+    <div class="folder-item" [class.active]="selectedFolderId === null" (click)="selectFolder(null)">
+        <i class="fa-solid fa-note-sticky"></i>
+        <span>All Notes</span>
+    </div>
+    <div *ngFor="let folder of folders$ | async" 
+         class="folder-item" 
+         [class.active]="folder.id === selectedFolderId" 
+         (click)="selectFolder(folder.id)">
+      <i class="fa-regular fa-folder"></i>
+      <span>{{ folder.name }}</span>
+    </div>
+  </div>
+
+  <footer>
+    <button class="add-folder-btn" (click)="addNewFolder()">
+      <i class="fa-solid fa-plus"></i> Add New Folder
+    </button>
+  </footer>
+</div>
