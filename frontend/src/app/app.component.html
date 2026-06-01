@@ -1,0 +1,51 @@
+
+<div class="app-container" [class.sidebar-visible]="isSidebarVisible" *ngIf="vm$ | async as vm">
+  <aside class="sidebar">
+    <header class="sidebar-header">
+      <i class="fa-solid fa-note-sticky logo-icon"></i>
+      <h1 class="logo-text">Nota</h1>
+    </header>
+    <app-folder-list
+      [folders]="vm.folders"
+      [selectedFolderId]="vm.selectedFolder?.id || null"
+      (folderSelected)="onFolderSelected($event)"
+      (newFolder)="onNewFolder($event)"
+      (deleteFolder)="onDeleteFolder($event)"
+      (updateFolder)="onUpdateFolder($event)"
+      (allNotesSelected)="onFolderSelected(null)"
+    ></app-folder-list>
+  </aside>
+
+  <main class="main-content">
+    <div class="notes-list-panel">
+        <header class="notes-list-header">
+            <button class="sidebar-toggle-btn icon-btn" (click)="toggleSidebar()">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <h2>{{ vm.selectedFolder?.name || 'All Notes' }}</h2>
+            <button class="btn btn-primary new-note-btn" (click)="onNewNote()">
+                <i class="fa-solid fa-plus"></i>
+                <span class="new-note-text">New Note</span>
+            </button>
+        </header>
+        <app-note-list
+            [notes]="vm.filteredNotes"
+            [selectedNoteId]="vm.selectedNote?.id || null"
+            (noteSelected)="onNoteSelected($event)"
+        ></app-note-list>
+    </div>
+
+    <div class="note-detail-panel" [class.show-detail]="isNoteDetailVisible">
+      <button class="back-to-list-btn icon-btn" (click)="hideNoteDetail()">
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <app-note-detail 
+        [note]="vm.selectedNote"
+        (noteUpdated)="onUpdateNote($event)"
+        (noteDeleted)="onDeleteNote($event)"
+      ></app-note-detail>
+    </div>
+
+  </main>
+  <div class="sidebar-overlay" (click)="toggleSidebar()"></div>
+</div>

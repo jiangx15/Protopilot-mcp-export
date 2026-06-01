@@ -1,0 +1,103 @@
+
+/* Global Styles */
+:root {
+  --primary-color: #3a7bfd;
+  --primary-color-dark: #2c5fce;
+  --secondary-color: #f2f6ff;
+  --sidebar-bg: #1e293b; /* slate-800 */
+  --content-bg: #f8fafc; /* slate-50 */
+  --text-color-light: #f8fafc;
+  --text-color-dark: #0f172a; /* slate-900 */
+  --text-color-muted: #64748b; /* slate-500 */
+  --border-color: #e2e8f0; /* slate-200 */
+
+  --font-family-sans: 'Poppins', sans-serif;
+  --font-family-serif: 'Lato', serif;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  background-color: var(--content-bg);
+  color: var(--text-color-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-color-dark);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-family: var(--font-family-sans);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 150ms ease-in-out;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #e9effc;
+    border-color: #d1dcf2;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: var(--text-color-muted);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 150ms ease-in-out;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.btn-text:hover {
+    background-color: #e2e8f0;
+    color: var(--text-color-dark);
+}
