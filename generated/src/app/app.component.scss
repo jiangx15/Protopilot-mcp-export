@@ -1,0 +1,11 @@
+
+:host {
+    display: block;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 280px 400px 1fr;
+    height: 100vh;
+    background-color: var(--color-bg-dark);
+}

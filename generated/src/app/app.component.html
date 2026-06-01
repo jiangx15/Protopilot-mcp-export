@@ -1,0 +1,18 @@
+
+<div class="app-container">
+  <app-folder-list 
+    (folderSelected)="onFolderSelected($event)" 
+    (addNoteClicked)="onAddNoteClicked()">
+  </app-folder-list>
+  
+  <app-note-list 
+    [selectedFolderId]="selectedFolderId" 
+    (noteSelected)="onNoteSelected($event)">
+  </app-note-list>
+  
+  <app-note-editor 
+    [selectedNote]="selectedNote" 
+    (noteUpdated)="onNoteUpdated()"
+    (noteDeleted)="onNoteDeleted($event)">
+  </app-note-editor>
+</div>
